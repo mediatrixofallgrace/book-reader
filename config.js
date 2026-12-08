@@ -2,7 +2,7 @@
  * BOOK READER CONFIGURATION  -- the only file you normally need to edit.
  *
  * To add a language: put the PDF in the "books" folder (e.g. books/fr.pdf) and set
- * its "pdf" value below, e.g.  pdf: "books/fr.pdf".  Leave it as null to show the
+ * its "pdf" value below, e.g.  pdf: "fr.pdf".  Leave it as null to show the
  * button greyed out as "soon".
  */
 window.READER_CONFIG = {
@@ -16,7 +16,7 @@ window.READER_CONFIG = {
   // One entry per language button. "pdf" is a web address or a path relative to index.html.
   // "frontCover" / "backCover" (optional): images shown as the first and last page of the book.
   languages: [
-    { code: "en", label: "English",  pdf: "books/en.pdf", frontCover: "books/en-front-cover.jpg", backCover: "books/en-back-cover.jpg" },
+    { code: "en", label: "English",  pdf: "en.pdf", frontCover: "en-front-cover.jpg", backCover: "en-back-cover.jpg" },
     { code: "fr", label: "Fran\u00e7ais", pdf: null },
     { code: "it", label: "Italiano", pdf: null },
     { code: "es", label: "Espa\u00f1ol",  pdf: null }
