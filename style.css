@@ -48,8 +48,8 @@ button,input,select{font-family:inherit;font-size:14px;color:inherit}
 .pageinput input::-webkit-outer-spin-button,.pageinput input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 #pageTotal{font-weight:400;color:var(--muted)}
 .zoomlbl{min-width:4.8em;text-align:center;font-size:13px}
-.transgrp{position:relative}
-.menu{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fffdf7;border:1px solid var(--gold);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:240px;max-height:60vh;overflow:auto;z-index:20}
+.transgrp{position:relative;margin-left:auto}   /* keep "Translate this page" on the right, also when the toolbar wraps */
+.menu{position:fixed;left:0;top:0;margin:0;padding:6px;list-style:none;background:#fffdf7;border:1px solid var(--gold);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:240px;max-height:60vh;overflow:auto;z-index:20}
 .menu li button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:6px;cursor:pointer;font-weight:700;font-size:14px}
 .menu li button:hover,.menu li button:focus{background:#f1e7c9}
 .menu li button small{font-weight:400;color:var(--muted);margin-left:6px}
@@ -112,7 +112,6 @@ button,input,select{font-family:inherit;font-size:14px;color:inherit}
   .spread{padding:6px}
   .tbody{padding:10px 14px 16px}
   .tfoot{font-size:10px;padding:4px 10px}
-  .menu{right:auto;left:50%;transform:translateX(-50%)}
 }
 @media (hover:hover) and (min-width:761px){
   .edge{display:block}
@@ -124,9 +123,9 @@ button,input,select{font-family:inherit;font-size:14px;color:inherit}
 }
 @media print{.topbar,.toolbar,.tpanel,.edge{display:none}}
 
-/* disclaimer at the top of the translation panel */
-.disclaimer{flex:none;margin:8px 10px 0;padding:8px 12px;background:#fbecc6;border:1px solid #d9b45c;border-left:5px solid #b8913b;border-radius:8px;color:#3b2c08;font-size:13px;line-height:1.5;font-weight:400}
+/* disclaimer at the top of the translation panel (about 0.68 of the translation text size) */
+.disclaimer{flex:none;margin:6px 10px 0;padding:5px 9px;background:#fbecc6;border:1px solid #d9b45c;border-left:4px solid #b8913b;border-radius:7px;color:#3b2c08;font-size:calc(var(--tfs,17px) * .68);line-height:1.4;font-weight:400}
 .disclaimer p{margin:0;font-weight:400}
 .disclaimer .d-en{font-weight:700}
-.disclaimer .d-tr{margin-top:5px;padding-top:5px;border-top:1px dashed #d9b45c}
-@media (max-width:760px){.disclaimer{margin:6px 8px 0;padding:6px 9px;font-size:12px;line-height:1.45}}
+.disclaimer .d-tr{margin-top:3px;padding-top:3px;border-top:1px dashed #d9b45c}
+@media (max-width:760px){.disclaimer{margin:4px 8px 0;padding:4px 8px;line-height:1.35}}

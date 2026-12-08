@@ -305,7 +305,25 @@
     });
   }
   function closeMenu() { el.transMenu.hidden = true; el.transBtn.setAttribute('aria-expanded', 'false'); }
-  function toggleMenu() { var open = el.transMenu.hidden; el.transMenu.hidden = !open; el.transBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) { var f = el.transMenu.querySelector('button'); if (f) f.focus(); } }
+  /* Place the language menu (position:fixed) under the Translate button, right-aligned with it,
+     always fully inside the window/iframe; on narrow screens (<= 600px) a full-width sheet. */
+  function positionMenu() {
+    var m = el.transMenu; if (m.hidden) return;
+    var vw = document.documentElement.clientWidth || window.innerWidth, vh = window.innerHeight;
+    var pad = 8, b = el.transBtn.getBoundingClientRect();
+    m.style.right = 'auto'; m.style.transform = 'none';
+    var w = vw <= 600 ? vw - 2 * pad : Math.min(240, vw - 2 * pad);
+    m.style.width = w + 'px';
+    var left = vw <= 600 ? pad : b.right - w;
+    left = Math.max(pad, Math.min(left, vw - pad - w));
+    var below = vh - b.bottom - 6 - pad, above = b.top - 6 - pad;
+    m.style.maxHeight = '';
+    var h = m.scrollHeight + 2, top;
+    if (h <= below || below >= above) { top = b.bottom + 6; m.style.maxHeight = Math.max(80, below) + 'px'; }
+    else { h = Math.min(h, above); top = b.top - 6 - h; m.style.maxHeight = Math.max(80, above) + 'px'; }
+    m.style.left = Math.round(left) + 'px'; m.style.top = Math.round(Math.max(pad, top)) + 'px';
+  }
+  function toggleMenu() { var open = el.transMenu.hidden; el.transMenu.hidden = !open; el.transBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) { positionMenu(); var f = el.transMenu.querySelector('button'); if (f) f.focus({ preventScroll: true }); } }
   function tEntry(code) { return CFG.translation.languages.filter(function (x) { return x.code === code; })[0]; }
   function tLabel(code) { var l = tEntry(code); return l ? (l.note || l.label) : code; }
 
@@ -474,6 +492,8 @@
   }
   if (window.ResizeObserver) new ResizeObserver(onResize).observe(el.viewer); else window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', function () { setTimeout(onResize, 250); });
+  window.addEventListener('resize', positionMenu);
+  window.addEventListener('scroll', positionMenu, true);
 
   /* ---------- start ---------- */
   document.title = CFG.title;
