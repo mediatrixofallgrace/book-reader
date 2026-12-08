@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book Reader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="dark1">
+  <header class="topbar">
+    <div class="titleblock">
+      <h1 id="bookTitle">Book</h1>
+      <p id="bookSub"></p>
+    </div>
+    <nav class="langs" id="langs" role="group" aria-label="Book language"></nav>
+    <a class="btn buy" id="buyBtn" href="#" target="_blank" rel="noopener">Buy the paperback</a>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Reader controls">
+    <div class="grp">
+      <button class="btn" id="prevBtn" title="Previous page (Left arrow)" aria-label="Previous page">&#8249; <span class="lbl">Prev</span></button>
+      <label class="pageinput">Page <input id="pageInput" type="number" min="1" value="1" inputmode="numeric" aria-label="Go to page"> <span id="pageTotal">/ 1</span></label>
+      <button class="btn" id="nextBtn" title="Next page (Right arrow)" aria-label="Next page"><span class="lbl">Next</span> &#8250;</button>
+    </div>
+    <div class="grp">
+      <button class="btn sq" id="zoomOut" title="Smaller (-)" aria-label="Zoom out">&minus;</button>
+      <span class="zoomlbl" id="zoomLbl">Fit page</span>
+      <button class="btn sq" id="zoomIn" title="Bigger (+)" aria-label="Zoom in">+</button>
+      <button class="btn" id="fitWidth" title="Fit width">Fit width</button>
+      <button class="btn hide-phone" id="fitPage" title="Fit whole page">Fit page</button>
+      <button class="btn hide-narrow" id="spreadBtn" title="Show two pages side by side">Two pages</button>
+      <button class="btn" id="darkBtn" title="Make the print darker">Print: Darker</button>
+      <button class="btn sq hide-nofs" id="fsBtn" title="Full screen" aria-label="Full screen">&#9974;</button>
+    </div>
+    <div class="grp transgrp">
+      <button class="btn accent" id="transBtn" aria-haspopup="true" aria-expanded="false">Translate this page &#9662;</button>
+      <ul class="menu" id="transMenu" role="menu" hidden></ul>
+    </div>
+  </div>
+
+  <main class="stage">
+    <div class="vwrap">
+      <section class="viewer" id="viewer" tabindex="0" aria-label="Book pages"><div class="spread" id="spread"></div></section>
+      <button class="edge left" id="edgePrev" aria-label="Previous page">&#8249;</button>
+      <button class="edge right" id="edgeNext" aria-label="Next page">&#8250;</button>
+      <div class="loading" id="loading"><div class="spinner"></div><p id="loadingMsg">Opening the book&hellip;</p></div>
+    </div>
+    <aside class="tpanel" id="tpanel" hidden aria-label="Translation">
+      <div class="thead">
+        <strong id="tTitle">Translation</strong>
+        <select id="tLangSel" aria-label="Translate into"></select>
+        <span class="tspacer"></span>
+        <button class="btn sq small" id="tSmaller" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+        <button class="btn sq small" id="tBigger" title="Bigger text" aria-label="Bigger text">A+</button>
+        <button class="btn small" id="tCopy" title="Copy the translation">Copy</button>
+        <button class="btn sq small" id="tClose" title="Close" aria-label="Close translation">&times;</button>
+      </div>
+      <div class="disclaimer" id="disclaimer" role="note"></div>
+      <div class="tbody" id="tBody"></div>
+    </aside>
+  </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="js/extract.js"></script>
+<script src="js/translate.js"></script>
+<script src="js/romi.js"></script>
+<script src="js/reader.js"></script>
+</body>
+</html>
